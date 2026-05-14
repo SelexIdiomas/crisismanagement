@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crisis Management Quiz</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7f5;
+    margin: 0;
+}
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+    color: #2e7d5a;
+}
+.question { display: none; }
+.question.active { display: block; }
+button.option {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px;
+    background-color: #6fbf9f;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button.option:hover { background-color: #4ea487; }
+.feedback { margin-top: 10px; font-size: 0.95rem; }
+.correct { color: green; }
+.incorrect { color: red; }
+.next-btn {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #2e7d5a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    display: none;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Crisis Management Quiz</h1>
+
+<!-- Questions -->
+<div class="question active">
+<p><strong>1. What is the three-part model?</strong></p>
+<button class="option" onclick="check(this,true)">Before, during and after the crisis</button>
+<button class="option" onclick="check(this,false)">Planning, execution and evaluation</button>
+<button class="option" onclick="check(this,false)">Preparation, communication and recovery</button>
+<p class="feedback"></p>
+<button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="question">
+<p><strong>2. What are the three critical activities before a crisis?</strong></p>
+<button class="option" onclick="check(this,true)">Audit risks, prevent issues, prepare contingency plans</button>
+<button class="option" onclick="check(this,false)">Communicate quickly, act fast, evaluate results</button>
+<button class="option" onclick="check(this,false)">Hire experts, train staff, reduce costs</button>
+<p class="feedback"></p>
+<button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="question">
+<p><strong>3. What should companies do during a crisis?</strong></p>
+<button class="option" onclick="check(this,true)">Identify, contain and resolve the crisis</button>
+<button class="option" onclick="check(this,false)">Avoid communication and wait</button>
+<button class="option" onclick="check(this,false)">Focus only on reputation</button>
+<p class="feedback"></p>
+<button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="question">
+<p><strong>4. What is the main focus of recovery?</strong></p>
+<button class="option" onclick="check(this,true)">Restoring operations and reintroducing products</button>
+<button class="option" onclick="check(this,false)">Avoiding public communication</button>
+<button class="option" onclick="check(this,false)">Reducing costs immediately</button>
+<p class="feedback"></p>
+<button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="question">
+<p><strong>5. What is the purpose of auditing a crisis?</strong></p>
+<button class="option" onclick="check(this,true)">To evaluate what worked and what didn’t</button>
+<button class="option" onclick="check(this,false)">To assign blame</button>
+<button class="option" onclick="check(this,false)">To ignore mistakes</button>
+<p class="feedback"></p>
+<button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="question">
+<p><strong>6. What is the main purpose of the three-part model?</strong></p>
+<button class="option" onclick="check(this,true)">To manage crises before, during and after they happen</button>
+<button class="option" onclick="check(this,false)">To reduce company expenses</button>
+<button class="option" onclick="check(this,false)">To improve marketing strategies</button>
+<p class="feedback"></p>
+<button class="next-btn" onclick="nextQuestion()">Finish</button>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+
+function check(button, isCorrect) {
+    const questionDiv = button.parentElement;
+    const feedback = questionDiv.querySelector(".feedback");
+    const nextBtn = questionDiv.querySelector(".next-btn");
+
+    const explanations = [
+        "The three-part model divides crisis management into preparation, response, and recovery. This helps organizations act effectively before, during, and after a crisis.",
+        "Before a crisis, companies must anticipate risks, reduce potential problems, and prepare contingency plans. This reduces uncertainty and improves readiness.",
+        "During a crisis, it is essential to first identify the situation, then contain its impact, and finally resolve it systematically.",
+        "The recovery phase focuses on restoring operations and rebuilding stability, including successfully bringing products or services back to the market.",
+        "Auditing allows organizations to analyse their response and learn from experience. This helps improve future crisis management strategies.",
+        "The model ensures that organizations are prepared, can respond effectively, and recover successfully from unexpected situations."
+    ];
+
+    if (isCorrect) {
+        feedback.textContent = "✅ Correct: " + explanations[current];
+        feedback.className = "feedback correct";
+        nextBtn.style.display = "block";
+    } else {
+        feedback.textContent = "❌ Not quite. Think about the main goal of this stage in crisis management.";
+        feedback.className = "feedback incorrect";
+    }
+}
+
+function nextQuestion() {
+    const questions = document.querySelectorAll(".question");
+    questions[current].classList.remove("active");
+    current++;
+    if (questions[current]) {
+        questions[current].classList.add("active");
+    }
+}
+</script>
+
+</body>
+</html>
